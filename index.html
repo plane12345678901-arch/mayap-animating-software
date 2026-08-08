@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stickfigure Storyboarder</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>.freehand{fill:none;stroke-linecap:round;stroke-linejoin:round}.drawing-mode{cursor:crosshair}.drawing-mode .figure{pointer-events:none}.draw-color{width:32px;height:30px;padding:2px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer}.brush-size{width:72px;accent-color:var(--blue)}.brush-label{font-size:10px;color:#777;min-width:34px}.face-mark{fill:#242926;pointer-events:none}.face-line{fill:none;stroke:#242926;stroke-width:3;stroke-linecap:round;pointer-events:none}.rotate-guide{stroke:#2e72f4;stroke-width:2;stroke-dasharray:4 4}.rotate-joint{opacity:1!important;cursor:grab}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">S</span><span>Stickfigure <b>Storyboarder</b></span></div>
+    <div class="project-title"><span></span><input aria-label="Project title" value="Maya's New Story"></div>
+    <div class="header-actions">
+      <button id="clearBtn" class="button ghost">New</button>
+      <button id="exportBtn" class="button export-button">⇩ Export video</button>
+      <button id="playBtn" class="button dark"><span class="play-icon">▶</span> Play scene</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="panel left-panel">
+      <div class="panel-heading"><span>Characters</span><button id="addCharacterBtn" class="icon-button" aria-label="Add character">＋</button></div>
+      <div id="characterList" class="character-list"></div>
+
+      <div class="tip-card">
+        <div class="tip-icon">✦</div>
+        <div><b>Move it any way</b><p>Drag any blue joint to pose the figure. Drag its body or limbs to move the whole figure.</p></div>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="stage-toolbar">
+        <div class="stage-label"><span class="status-dot"></span> Scene <b id="sceneNumber">01</b></div>
+        <div class="tool-group">
+          <button id="drawBtn" class="tool-button" title="Draw on stage">✎</button>
+          <button id="clearDrawBtn" class="tool-button danger" title="Clear drawings">⌧</button>
+          <input id="drawColor" class="draw-color" type="color" value="#e5484d" title="Drawing color" aria-label="Drawing color">
+          <input id="brushSize" class="brush-size" type="range" min="4" max="24" value="10" title="Brush size" aria-label="Brush size">
+          <span id="brushLabel" class="brush-label">10 px</span>
+          <button id="gridBtn" class="tool-button active" title="Toggle grid">#</button>
+          <button id="trailBtn" class="tool-button active" title="Toggle movement trail">〰</button>
+          <button id="deleteBtn" class="tool-button danger" title="Delete character">⌫</button>
+        </div>
+      </div>
+      <div id="stage" class="stage" aria-label="Storyboard canvas">
+        <div class="scene-note">DRAG A JOINT TO POSE</div>
+        <svg id="canvas" viewBox="0 0 960 560" role="img" aria-label="Interactive stick figure stage">
+          <defs>
+            <pattern id="smallGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d8d6cf" stroke-width="1"/></pattern>
+          </defs>
+          <rect class="grid-bg" width="960" height="560" fill="url(#smallGrid)"/>
+          <line class="ground" x1="40" y1="474" x2="920" y2="474"/>
+          <g id="trailLayer"></g>
+          <g id="drawingLayer"></g>
+          <g id="figureLayer"></g>
+        </svg>
+        <div class="zoom-control"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">＋</button></div>
+      </div>
+    </section>
+
+    <aside class="panel right-panel">
+      <div class="panel-heading"><span>Scene notes</span></div>
+      <textarea id="notes" placeholder="What happens in this scene?">Maya waves hello, then walks across the stage.</textarea>
+      <label class="field-label" for="duration">Frame duration</label>
+      <div class="duration-row"><input id="duration" type="range" min="1" max="5" value="2" step="0.5"><span id="durationValue">2 sec</span></div>
+      <div class="section-heading">Movement tracking</div>
+      <label class="switch-row"><span><b>Show path</b><small>See where a character moved</small></span><input id="pathToggle" type="checkbox" checked><i></i></label>
+      <label class="switch-row"><span><b>Onion skin</b><small>Preview the last frame</small></span><input id="onionToggle" type="checkbox" checked><i></i></label>
+    </aside>
+  </main>
+
+  <section class="timeline-wrap">
+    <div class="timeline-header"><div><b>Timeline</b><span id="frameCount">3 frames</span></div><button id="duplicateBtn" class="button ghost">⧉ Duplicate frame</button></div>
+    <div class="timeline-body">
+      <button id="prevBtn" class="transport">‹</button>
+      <div id="frames" class="frames"></div>
+      <button id="addFrameBtn" class="add-frame"><span>＋</span>Add frame</button>
+      <button id="nextBtn" class="transport">›</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
